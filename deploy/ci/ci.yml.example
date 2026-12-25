@@ -1,0 +1,38 @@
+name: M1 credential-free CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  skeleton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ENV: test
+      OCR_PROVIDER: mock
+      WPS_MODE: mock
+      ENABLE_CLOUD_OCR: "false"
+      ENABLE_CLOUD_LLM: "false"
+      DB_URL: "sqlite:///:memory:"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.19"
+      - name: Install locked dependencies
+        run: make install
+      - name: Backend lint and types
+        run: make lint
+      - name: Backend tests (external sockets disabled)
+        run: make test
+      - name: Frontend lint, types and production build
+        run: make frontend-check
+      - name: M1 HTTP smoke (no OCR or WPS workflow yet)
+        run: make test-e2e
+      - name: Migration bootstrap
+        run: make migrate

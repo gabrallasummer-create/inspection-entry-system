@@ -1,0 +1,37 @@
+# Include only image inputs. This excludes .git, .venv, var, .cache, private dotenv
+# files, docs/samples, local outputs and web/dist from the build context.
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!config/
+config/**
+!config/__init__.py
+!config/settings.py
+!src/
+!src/**
+!web/
+web/**
+!web/package.json
+!web/package-lock.json
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/src/
+!web/src/**
+
+# Apply these exclusions inside the allowed source trees as well.
+**/.git
+**/.venv
+**/node_modules
+**/.cache
+**/var
+**/dist
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+**/*.p12

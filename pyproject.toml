@@ -1,0 +1,70 @@
+[project]
+name = "inspection-entry"
+version = "0.1.0"
+description = "Manufacturing inspection entry — M1 application skeleton"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.34,<1",
+  "sqlalchemy>=2.0,<2.1",
+  "alembic>=1.14,<2",
+  "pydantic-settings>=2.7,<3",
+  # M3-b1: local synthetic PDF pagination + rasterisation (approved A5 / B1).
+  # Upper-bounded to the next major; locked to 5.13.0 in uv.lock.
+  # No Pillow / NumPy: rendered pages are encoded by our own deterministic PNG writer.
+  "pypdfium2>=5.13.0,<6",
+  # S2-a2A (Segment B): real-library HTTP client binding. Same constraint as the
+  # former dev entry (>=2.13.1,<3; locked to 2.13.1 in uv.lock). Promotion only
+  # fixes packaging: Segment A's Mock-only guard is NOT relaxed; a real transport
+  # is a separate new module (see 166 §6).
+  "httpx2>=2.13.1,<3",
+  # Production infrastructure drivers approved for ADR 0031 (PostgreSQL + Redis).
+  "psycopg[binary]>=3.2,<4",
+  "redis>=5.2,<6",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.15,<2",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<8",
+  "pytest-socket>=0.7,<1",
+  "ruff>=0.11,<1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["web", ".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "config", "scripts"]
+exclude = ["src/infrastructure/db/migrations"]
+plugins = ["pydantic.mypy"]
+
+# pypdfium2 (M3-b1, A5) ships no ``py.typed``, so its annotations are invisible to mypy.
+# Importing it would otherwise fail strict mode for a reason unrelated to this project.
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/contract"]
+pythonpath = ["."]
+addopts = "--strict-markers --disable-socket --allow-unix-socket"
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["src", "config"]
+omit = ["src/infrastructure/db/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true

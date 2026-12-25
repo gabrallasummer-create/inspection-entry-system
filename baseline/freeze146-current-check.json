@@ -1,0 +1,878 @@
+[
+  {
+    "file": ".env.example",
+    "sha256": "396503af1cc1752fa45b39404e44d8fa34cde0c10b2af0f76c9b455185df3082",
+    "actual": "396503af1cc1752fa45b39404e44d8fa34cde0c10b2af0f76c9b455185df3082",
+    "matches": true
+  },
+  {
+    "file": "config/settings.py",
+    "sha256": "75c27e8ff6376cad45b7c93da52c206113171d18f0dbd437a2488bb29f7affdf",
+    "actual": "75c27e8ff6376cad45b7c93da52c206113171d18f0dbd437a2488bb29f7affdf",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0006-WPS企业用户登录.md",
+    "sha256": "c6e965763f861e3ad81748a6652f81ac16463f0f1a649ab302ec2273713ebe63",
+    "actual": "c6e965763f861e3ad81748a6652f81ac16463f0f1a649ab302ec2273713ebe63",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0007-WPS共享登录状态存储.md",
+    "sha256": "27298e36e677da4914c9860cf83285e815aa49be5ecf97fe43ee5a621ea5355d",
+    "actual": "27298e36e677da4914c9860cf83285e815aa49be5ecf97fe43ee5a621ea5355d",
+    "matches": true
+  },
+  {
+    "file": "pyproject.toml",
+    "sha256": "a45dbb7f35f87d7780052884b08584b78ea6a74a5ae310a72d549596c251c9a9",
+    "actual": "a45dbb7f35f87d7780052884b08584b78ea6a74a5ae310a72d549596c251c9a9",
+    "matches": true
+  },
+  {
+    "file": "scripts/wps_readonly.py",
+    "sha256": "2429ff07a6d137385b67fba1b90e276557276787e88c83fab0e4b959cb2f8212",
+    "actual": "2429ff07a6d137385b67fba1b90e276557276787e88c83fab0e4b959cb2f8212",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/claim.py",
+    "sha256": "bc97c2d48b80eaf9e7577c06df4a018c895bd97e5355f7f997bee4d34749bbb0",
+    "actual": "bc97c2d48b80eaf9e7577c06df4a018c895bd97e5355f7f997bee4d34749bbb0",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/confirmation_record.py",
+    "sha256": "21669c36d07b46dadcce722b7a65d98972258b7ff9f208f8c454a2e69011b274",
+    "actual": "21669c36d07b46dadcce722b7a65d98972258b7ff9f208f8c454a2e69011b274",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/errors.py",
+    "sha256": "f133a1413b48e8d2dd08549f62a679478b9064219bb34c0bd109b5a08eee8033",
+    "actual": "f133a1413b48e8d2dd08549f62a679478b9064219bb34c0bd109b5a08eee8033",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/et_http_client.py",
+    "sha256": "07fc5b76794ef21769326b9e192ae5004898ea698a2401bde60f2baa1b4c3de1",
+    "actual": "07fc5b76794ef21769326b9e192ae5004898ea698a2401bde60f2baa1b4c3de1",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/et_http_policy.py",
+    "sha256": "f2e4c8b3dc62da5304620cc38836c3d5b5d1868f3a688bc25bdc6c28c2be7fdb",
+    "actual": "f2e4c8b3dc62da5304620cc38836c3d5b5d1868f3a688bc25bdc6c28c2be7fdb",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/et_http_transport.py",
+    "sha256": "820d80e94b3882091d102f3ac205c43a40c6b6b95aec10bd23af0f5abc745de4",
+    "actual": "820d80e94b3882091d102f3ac205c43a40c6b6b95aec10bd23af0f5abc745de4",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/et_sheet_adapter.py",
+    "sha256": "77f308157867d8c387f0cd228355201ad8dd6ea06b29f4c4b0ea4ab73d950188",
+    "actual": "77f308157867d8c387f0cd228355201ad8dd6ea06b29f4c4b0ea4ab73d950188",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/et_transport.py",
+    "sha256": "541ba252b92c86e4ab9fcd3b486543bd5e1c3e677f26bcfb5f2cef320ee9658d",
+    "actual": "541ba252b92c86e4ab9fcd3b486543bd5e1c3e677f26bcfb5f2cef320ee9658d",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/http_factory.py",
+    "sha256": "5219a7b36f390e7eb41292b84b83c345d3fba0e5b82cbf05115c720b16f6bdb9",
+    "actual": "5219a7b36f390e7eb41292b84b83c345d3fba0e5b82cbf05115c720b16f6bdb9",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/idempotency.py",
+    "sha256": "b471325c1846f737c509717cbb917ce7dca591ae2c279777c45aff8e37bbda49",
+    "actual": "b471325c1846f737c509717cbb917ce7dca591ae2c279777c45aff8e37bbda49",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/identity.py",
+    "sha256": "b24e9a7b456665c493c7e81834f7ebcdc832926d89f36368b1a729a0f4718a02",
+    "actual": "b24e9a7b456665c493c7e81834f7ebcdc832926d89f36368b1a729a0f4718a02",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/mock_adapter.py",
+    "sha256": "4a454587680a6558f87b97f84a85df498f3065ab82756eeda04ca98b1e2ddb74",
+    "actual": "4a454587680a6558f87b97f84a85df498f3065ab82756eeda04ca98b1e2ddb74",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/offline_factory.py",
+    "sha256": "19a9b65ffec3fc0aa184195da5251aadce6e5becde86cb5df644dbbfb013e00c",
+    "actual": "19a9b65ffec3fc0aa184195da5251aadce6e5becde86cb5df644dbbfb013e00c",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/ports.py",
+    "sha256": "9f11ad672b31e3c398b949b7363e3f9331cea1e3dacbe0fdd45a7dfc7b5480e8",
+    "actual": "9f11ad672b31e3c398b949b7363e3f9331cea1e3dacbe0fdd45a7dfc7b5480e8",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/ratelimit.py",
+    "sha256": "b2582529001e75902dc6ab0229fa88613b13a534a606e27192458c0ae86b585d",
+    "actual": "b2582529001e75902dc6ab0229fa88613b13a534a606e27192458c0ae86b585d",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/retry.py",
+    "sha256": "a7340e28c229434d61670cc0e995a329821ab7a0414a6c7cc6f4e3bc28e3377c",
+    "actual": "a7340e28c229434d61670cc0e995a329821ab7a0414a6c7cc6f4e3bc28e3377c",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/sync_log.py",
+    "sha256": "ed7b496074f0ce22b3fac6222a9ca4b8ed5895b05bd275dbc20dc6da2c41c072",
+    "actual": "ed7b496074f0ce22b3fac6222a9ca4b8ed5895b05bd275dbc20dc6da2c41c072",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/token_store.py",
+    "sha256": "b44a3226b32ca52d4c8928512214b8caa9e551e12a1acead881ce5258bc2e6bb",
+    "actual": "b44a3226b32ca52d4c8928512214b8caa9e551e12a1acead881ce5258bc2e6bb",
+    "matches": true
+  },
+  {
+    "file": "src/adapters/wps/user_oauth.py",
+    "sha256": "93985331a91f9af4754d04c35127d5d441e419e9c1b72180d857cdbadbbd0887",
+    "actual": "93985331a91f9af4754d04c35127d5d441e419e9c1b72180d857cdbadbbd0887",
+    "matches": true
+  },
+  {
+    "file": "src/api/auth_context.py",
+    "sha256": "d20ca652c29b436bbd753eb7cc032ea4498a90432213f8e8d8d5a4c7f4f00421",
+    "actual": "d20ca652c29b436bbd753eb7cc032ea4498a90432213f8e8d8d5a4c7f4f00421",
+    "matches": true
+  },
+  {
+    "file": "src/api/deps.py",
+    "sha256": "11be36b56053db0cd5337309121612ad202298572026f3cb18c2b35cf4e07788",
+    "actual": "11be36b56053db0cd5337309121612ad202298572026f3cb18c2b35cf4e07788",
+    "matches": true
+  },
+  {
+    "file": "src/api/health.py",
+    "sha256": "b9430d3e029cb2ee3e07f56d6923694844553a83fa72bbac1a121832980aea95",
+    "actual": "b9430d3e029cb2ee3e07f56d6923694844553a83fa72bbac1a121832980aea95",
+    "matches": true
+  },
+  {
+    "file": "src/api/main.py",
+    "sha256": "d2087b04bbcd11d4e2a967bf0148b1929d227e70b93d8481764e54512206617b",
+    "actual": "d2087b04bbcd11d4e2a967bf0148b1929d227e70b93d8481764e54512206617b",
+    "matches": true
+  },
+  {
+    "file": "src/api/wps_login.py",
+    "sha256": "81e327d26e925294257555472098c590b54dea414f3431e294dc1bee33ce9a93",
+    "actual": "81e327d26e925294257555472098c590b54dea414f3431e294dc1bee33ce9a93",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_confirmation_context.py",
+    "sha256": "c60f4c08014e90770bcb65fa7dd8817f52d07f8391b46b1a4a8dde99de46e632",
+    "actual": "c60f4c08014e90770bcb65fa7dd8817f52d07f8391b46b1a4a8dde99de46e632",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_confirmation_gate.py",
+    "sha256": "7c4c6f73dc26bde80edb2a17567f4f84d1cafb0bede77b589099b385f5efa378",
+    "actual": "7c4c6f73dc26bde80edb2a17567f4f84d1cafb0bede77b589099b385f5efa378",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_confirmation_record.py",
+    "sha256": "bf6e9a08fd8e6704e21bf1c7bb1c8c2f8365e3102a3e21a0889e6051e60335be",
+    "actual": "bf6e9a08fd8e6704e21bf1c7bb1c8c2f8365e3102a3e21a0889e6051e60335be",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_consumption_run_binding.py",
+    "sha256": "d376f0d31bfbd2f70ae3dfd1b7ad4eecf9626c10de228db6a2170e76ed91b648",
+    "actual": "d376f0d31bfbd2f70ae3dfd1b7ad4eecf9626c10de228db6a2170e76ed91b648",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_login.py",
+    "sha256": "efad56fec2bbbe8586adb486326cf04da2aa5585fa3026fc388622b02f22022f",
+    "actual": "efad56fec2bbbe8586adb486326cf04da2aa5585fa3026fc388622b02f22022f",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_login_store.py",
+    "sha256": "52a15b30cbc1c586b5ffbd4b3b660045ddd2f84d22d29dbf5032095468400e79",
+    "actual": "52a15b30cbc1c586b5ffbd4b3b660045ddd2f84d22d29dbf5032095468400e79",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_readiness.py",
+    "sha256": "70dd9817323628eec6e94b6d06560be4bc5917b0084d4431a48e30f46e4e74c6",
+    "actual": "70dd9817323628eec6e94b6d06560be4bc5917b0084d4431a48e30f46e4e74c6",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_run_source.py",
+    "sha256": "ff23aa69758d69669d9e0bd349fd3f40886126e12d8404c7ce85ea85783b83e9",
+    "actual": "ff23aa69758d69669d9e0bd349fd3f40886126e12d8404c7ce85ea85783b83e9",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_sync_service.py",
+    "sha256": "f2746024bc0f852de22d5e8b7a63c2accd0507e0a479acbcc77963c96f4f04dd",
+    "actual": "f2746024bc0f852de22d5e8b7a63c2accd0507e0a479acbcc77963c96f4f04dd",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_write_assembly.py",
+    "sha256": "3a0e7bbee25918654a2af9d2e1dd3ac1572f54f6f0458e6b5d5d4b34521b51f9",
+    "actual": "3a0e7bbee25918654a2af9d2e1dd3ac1572f54f6f0458e6b5d5d4b34521b51f9",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_write_request_binding.py",
+    "sha256": "24699e71598fd8937b4f96ffd66e35a35a907f72e1a06dfa13d115a51ce0b8b9",
+    "actual": "24699e71598fd8937b4f96ffd66e35a35a907f72e1a06dfa13d115a51ce0b8b9",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/env.py",
+    "sha256": "d1f1a45c9c48df01cba35f6286b5e2d7ccaea2691878f9f46380a2b1a39ab734",
+    "actual": "d1f1a45c9c48df01cba35f6286b5e2d7ccaea2691878f9f46380a2b1a39ab734",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/052bb3106e4d_m3_b1_ingest_identity.py",
+    "sha256": "0f228d3e26542d48a17d55a3e44635a0f5d7abf5a31e1d57ba9a56b341800ce3",
+    "actual": "0f228d3e26542d48a17d55a3e44635a0f5d7abf5a31e1d57ba9a56b341800ce3",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/7a1c9e5d2b64_m4_a2_run_context_snapshot.py",
+    "sha256": "838ce6b10b600ebb3a4dcfd07a8415eb109a9e0274f9543ac396d494e90bf8b2",
+    "actual": "838ce6b10b600ebb3a4dcfd07a8415eb109a9e0274f9543ac396d494e90bf8b2",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/96e4164b5838_m4_a2_run_input_snapshot.py",
+    "sha256": "71525799daaaf19d9ef693005affa9d799346b2304e61383ea29b37a850d0b2b",
+    "actual": "71525799daaaf19d9ef693005affa9d799346b2304e61383ea29b37a850d0b2b",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/9d3e5c7b1f80_m4_a2_judgment_access.py",
+    "sha256": "57da3ece4e916c3fd2215f501079a1ca550fbd9c73a06bce5fc8f1ca9300dbdc",
+    "actual": "57da3ece4e916c3fd2215f501079a1ca550fbd9c73a06bce5fc8f1ca9300dbdc",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/b5e1c9a4d7f2_m5_c_wps_confirmation_record.py",
+    "sha256": "1d0472888b3742d6d31b56f434c5134b302f829b144a38079e02b7747f1914e2",
+    "actual": "1d0472888b3742d6d31b56f434c5134b302f829b144a38079e02b7747f1914e2",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/b7c2f1a9d3e4_m3_extraction.py",
+    "sha256": "b75c0e1b5daad68ec17d0a820ef0562f00d466de424dc1a5e622d08693a8034b",
+    "actual": "b75c0e1b5daad68ec17d0a820ef0562f00d466de424dc1a5e622d08693a8034b",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/c4d0d8b4cfd2_m5_b_wps_sync_operation.py",
+    "sha256": "110411376f6c1c5427a0f582a6d2969c7f9d5fd634e00e1e1eda9f50e0f74dc8",
+    "actual": "110411376f6c1c5427a0f582a6d2969c7f9d5fd634e00e1e1eda9f50e0f74dc8",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/e41da4aaa1e2_m2_model_master.py",
+    "sha256": "10101248432e71157b599f62f2f15bb5b60099647f5a59794830aa09cd64c471",
+    "actual": "10101248432e71157b599f62f2f15bb5b60099647f5a59794830aa09cd64c471",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/f3c9a1d7b84e_m4_a2_judgment_run_audit.py",
+    "sha256": "ac9107e1e1451ffb7505dfea78bab566c9122e276e2859550187143304e8ab22",
+    "actual": "ac9107e1e1451ffb7505dfea78bab566c9122e276e2859550187143304e8ab22",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/wps_sync_registration.py",
+    "sha256": "9192862654011c1d2896611421c8690426fe0bc579c5b800889d9885331d6517",
+    "actual": "9192862654011c1d2896611421c8690426fe0bc579c5b800889d9885331d6517",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/wps_login_sqlite_store.py",
+    "sha256": "19be4afdfcc7e43ff11fd15e30f74dff99c73bfd120183bc9d71ed9d8dc9f9c9",
+    "actual": "19be4afdfcc7e43ff11fd15e30f74dff99c73bfd120183bc9d71ed9d8dc9f9c9",
+    "matches": true
+  },
+  {
+    "file": "tests/conftest.py",
+    "sha256": "8a6e06acaa14952881f06a9cdc344c420eb99429c8c06353a397418a319b4376",
+    "actual": "8a6e06acaa14952881f06a9cdc344c420eb99429c8c06353a397418a319b4376",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_api_auth_context.py",
+    "sha256": "054c41c4de226d8302e7cdd3e79dd9413c9e09605481d82eb0848b9857f3f0f8",
+    "actual": "054c41c4de226d8302e7cdd3e79dd9413c9e09605481d82eb0848b9857f3f0f8",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_health.py",
+    "sha256": "6fc7b43bb3c452feeb0e5e269df1c9ca602a22a665a7d0fb2e59c94a702ab4d1",
+    "actual": "6fc7b43bb3c452feeb0e5e269df1c9ca602a22a665a7d0fb2e59c94a702ab4d1",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_judgment_access_migration.py",
+    "sha256": "6722add45785bad578e27716b0b9a59a2a0f08e966fda7f481b66aac88866d75",
+    "actual": "6722add45785bad578e27716b0b9a59a2a0f08e966fda7f481b66aac88866d75",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_migrations_autogenerate.py",
+    "sha256": "bcc15bb847ce539cebc37d22fe6e1327f4f4d8466e0e0eb88b91a4903225e633",
+    "actual": "bcc15bb847ce539cebc37d22fe6e1327f4f4d8466e0e0eb88b91a4903225e633",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_claim_kind_guards.py",
+    "sha256": "bce43076aa77676cf47ccebd8d7d498f8ebaeb0ec6fa47282067cacb55b78bee",
+    "actual": "bce43076aa77676cf47ccebd8d7d498f8ebaeb0ec6fa47282067cacb55b78bee",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_confirmation_composition.py",
+    "sha256": "0c13b246843f1523aa692fdfb848f4240ef071274ec260856f4228812a63f73e",
+    "actual": "0c13b246843f1523aa692fdfb848f4240ef071274ec260856f4228812a63f73e",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_confirmation_context.py",
+    "sha256": "073a3218b32d9621948126f1f85e7f29b09d795059209be52a5216a65edbddc0",
+    "actual": "073a3218b32d9621948126f1f85e7f29b09d795059209be52a5216a65edbddc0",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_confirmation_gate.py",
+    "sha256": "2bf875e9d583b1f9bc746b537acea0ef1b11c2c76b9c10703bacbfe33712a537",
+    "actual": "2bf875e9d583b1f9bc746b537acea0ef1b11c2c76b9c10703bacbfe33712a537",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_confirmation_record.py",
+    "sha256": "5e1eeac14ab55b6aa3f69e397eedf6245d9766e8eb31dd416ba303d64c8e463d",
+    "actual": "5e1eeac14ab55b6aa3f69e397eedf6245d9766e8eb31dd416ba303d64c8e463d",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_consumption_run_binding.py",
+    "sha256": "fb8daf4e4b8a3b44cd6eb37c48c2246b1f0cd38cf0bc6d36a6b37faf194a0ee1",
+    "actual": "fb8daf4e4b8a3b44cd6eb37c48c2246b1f0cd38cf0bc6d36a6b37faf194a0ee1",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_et_http_contract.py",
+    "sha256": "d28eede231376351f70415be3ccffc0af28c549e866cc24b0541ee2eff13cdd3",
+    "actual": "d28eede231376351f70415be3ccffc0af28c549e866cc24b0541ee2eff13cdd3",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_et_readonly.py",
+    "sha256": "fb3c1194b2b9ba33e641d23cea84fd67e9f4035929e58a27347a2cc221babc0b",
+    "actual": "fb3c1194b2b9ba33e641d23cea84fd67e9f4035929e58a27347a2cc221babc0b",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_idempotency.py",
+    "sha256": "174e70f006c8eee62df52447dfdb2510ae75d2b384df8ce11f7d0bb77d949a91",
+    "actual": "174e70f006c8eee62df52447dfdb2510ae75d2b384df8ce11f7d0bb77d949a91",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_login.py",
+    "sha256": "cb0d8d9aa33f845595a54ca91bccf7845268af563077f26dbf1d9c022c5be330",
+    "actual": "cb0d8d9aa33f845595a54ca91bccf7845268af563077f26dbf1d9c022c5be330",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_login_shared_store.py",
+    "sha256": "17a8135fa4f60c5f793dc232389130b4c44748def996e1c46da2f1b3c6a83dad",
+    "actual": "17a8135fa4f60c5f793dc232389130b4c44748def996e1c46da2f1b3c6a83dad",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_operation_claim.py",
+    "sha256": "fc37eeb354b98fabc175af9eb538d0516a7e6f4bba0e8d4cc6fff07f21da9e65",
+    "actual": "fc37eeb354b98fabc175af9eb538d0516a7e6f4bba0e8d4cc6fff07f21da9e65",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_ratelimit_governance.py",
+    "sha256": "96029590ba31df73db4cd0fe3ad2ac5b2e88466b6848339b0f6a6bca21dd89ca",
+    "actual": "96029590ba31df73db4cd0fe3ad2ac5b2e88466b6848339b0f6a6bca21dd89ca",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_readiness.py",
+    "sha256": "b08311d17fecd21a93460ddc4769e7deeff735633e8826f8798c2dfdc4f2a70e",
+    "actual": "b08311d17fecd21a93460ddc4769e7deeff735633e8826f8798c2dfdc4f2a70e",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_readonly_cli.py",
+    "sha256": "d5891e326ba5bb842b30d8017e31848e638d0f6fa4a2497501a98c72eee24d8b",
+    "actual": "d5891e326ba5bb842b30d8017e31848e638d0f6fa4a2497501a98c72eee24d8b",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_restart_recovery.py",
+    "sha256": "c851bd3cb9a65cc36ded223b0cee0d809240d71f1c7583728daa79dd3242e10e",
+    "actual": "c851bd3cb9a65cc36ded223b0cee0d809240d71f1c7583728daa79dd3242e10e",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_retry_and_errors.py",
+    "sha256": "3b0d570d52c767a447a8151ab71a6a445bef50941f0ea6e16ef68ced9c0bb491",
+    "actual": "3b0d570d52c767a447a8151ab71a6a445bef50941f0ea6e16ef68ced9c0bb491",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_retry_governance.py",
+    "sha256": "8c37e163a58b582be455f48326b2295148e0eb5a8b55aa10c272fdd373f58355",
+    "actual": "8c37e163a58b582be455f48326b2295148e0eb5a8b55aa10c272fdd373f58355",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_run_pointer_boundary.py",
+    "sha256": "77deb7a0f3ebe2dc070bff13e62bd12ff133caf97c0ec75ed40ae5a5c29e5908",
+    "actual": "77deb7a0f3ebe2dc070bff13e62bd12ff133caf97c0ec75ed40ae5a5c29e5908",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_run_source.py",
+    "sha256": "ffd33921c554f147edc1731655e076d1ad696411bb354d425beb407d7811eb84",
+    "actual": "ffd33921c554f147edc1731655e076d1ad696411bb354d425beb407d7811eb84",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_sheet_adapter_contract.py",
+    "sha256": "927641e6150b8f10dff7c5062309c27178acce1dd0c4f67c8a297e24c2c78c52",
+    "actual": "927641e6150b8f10dff7c5062309c27178acce1dd0c4f67c8a297e24c2c78c52",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_stage2_gap_closure.py",
+    "sha256": "dbee3dfb010dad474168e6e8a0f173a5b902a30ef45c99ac606d4194c2aa7f93",
+    "actual": "dbee3dfb010dad474168e6e8a0f173a5b902a30ef45c99ac606d4194c2aa7f93",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_sync_log_and_replay.py",
+    "sha256": "a0fb9b812cd53e1d295ca5c9b770e764d07e53af544a59301da88e5f33c44b8c",
+    "actual": "a0fb9b812cd53e1d295ca5c9b770e764d07e53af544a59301da88e5f33c44b8c",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_token_lifecycle.py",
+    "sha256": "cf25c4c4d36ce5a802083d272bab377efed628e2a48e66d9dad2e3a9c8155680",
+    "actual": "cf25c4c4d36ce5a802083d272bab377efed628e2a48e66d9dad2e3a9c8155680",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_user_oauth.py",
+    "sha256": "fa2c3937f9f6f7f0f8ddb8d93d94874f494623d1b93a394b19d16143fa145a58",
+    "actual": "fa2c3937f9f6f7f0f8ddb8d93d94874f494623d1b93a394b19d16143fa145a58",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_write_assembly.py",
+    "sha256": "1e6182a92c325bde856f987b117be77ac674c3c59c7ba8085217850e5ce5d851",
+    "actual": "1e6182a92c325bde856f987b117be77ac674c3c59c7ba8085217850e5ce5d851",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_write_boundary.py",
+    "sha256": "62e9ce53fda9ca059c6a8f55cfa456240efded083e2f1281ec3a4b9ef1bcc7c1",
+    "actual": "62e9ce53fda9ca059c6a8f55cfa456240efded083e2f1281ec3a4b9ef1bcc7c1",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_write_request_binding.py",
+    "sha256": "45bdd96a77ce15265e55e5e4de5a373a843639383414cad30f72cf0a8ce94aa6",
+    "actual": "45bdd96a77ce15265e55e5e4de5a373a843639383414cad30f72cf0a8ce94aa6",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_judgment_architecture.py",
+    "sha256": "af79d6cb65d0eb8f72c3e8022a0b2c0c1a8ca2c74fef466c784cc5ac3e6c339f",
+    "actual": "af79d6cb65d0eb8f72c3e8022a0b2c0c1a8ca2c74fef466c784cc5ac3e6c339f",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_canonical_encoding.py",
+    "sha256": "947c93c7153363cc4a714b783a3e6ea181532d9dcbc9ec1982858058490b2274",
+    "actual": "947c93c7153363cc4a714b783a3e6ea181532d9dcbc9ec1982858058490b2274",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_db_isolation.py",
+    "sha256": "f0611c65c2fa4f59f66830a4c31441a7948909a0b2f9d9989ea81484f7545d5d",
+    "actual": "f0611c65c2fa4f59f66830a4c31441a7948909a0b2f9d9989ea81484f7545d5d",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_http_factory.py",
+    "sha256": "542f9c83447b349343a8b2473a380ffb933dd52ca8d5d09029c2cb3af615a401",
+    "actual": "542f9c83447b349343a8b2473a380ffb933dd52ca8d5d09029c2cb3af615a401",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_identity.py",
+    "sha256": "a2dedf9893ac949d01155101030811940a7c09cf112dc5a965555f725a6dda84",
+    "actual": "a2dedf9893ac949d01155101030811940a7c09cf112dc5a965555f725a6dda84",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_offline_factory.py",
+    "sha256": "54aa08916696a457de3023a75d599bd9cd73f4759ff9028f5d9f71cf06070e9c",
+    "actual": "54aa08916696a457de3023a75d599bd9cd73f4759ff9028f5d9f71cf06070e9c",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_settings_c1b.py",
+    "sha256": "f0e1f197a6ca40eff1e544fbc458c1ffa2f97ceb47b0321628ac1821951a0b85",
+    "actual": "f0e1f197a6ca40eff1e544fbc458c1ffa2f97ceb47b0321628ac1821951a0b85",
+    "matches": true
+  },
+  {
+    "file": "tests/unit/test_wps_settings_freeze_guard.py",
+    "sha256": "ec77dbb68c1b6e9b5d03a793b53a56e7c61c2b5ea2419e917f41e4b2e8f5ec71",
+    "actual": "ec77dbb68c1b6e9b5d03a793b53a56e7c61c2b5ea2419e917f41e4b2e8f5ec71",
+    "matches": true
+  },
+  {
+    "file": "uv.lock",
+    "sha256": "1d50c73d381bb665135dbc54d51671dc59dc5aab4fdc63fb68c803cc5abc4266",
+    "actual": "1d50c73d381bb665135dbc54d51671dc59dc5aab4fdc63fb68c803cc5abc4266",
+    "matches": true
+  },
+  {
+    "file": "src/api/auth_guard.py",
+    "sha256": "7414154b5cd90c9bc612a2676fe874c95c93fa0e02d74262c598d50eef153b49",
+    "actual": "7414154b5cd90c9bc612a2676fe874c95c93fa0e02d74262c598d50eef153b49",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_api_auth_guard.py",
+    "sha256": "b9648471b28be202e6185eb05f885626649b0b1becac20b87b06ad9fbb74c4a5",
+    "actual": "b9648471b28be202e6185eb05f885626649b0b1becac20b87b06ad9fbb74c4a5",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_api_routes_auth.py",
+    "sha256": "72ae6817f2324d25daf300e10ea4ebbc44560f1bab53d4c528d4d58bc92bf867",
+    "actual": "72ae6817f2324d25daf300e10ea4ebbc44560f1bab53d4c528d4d58bc92bf867",
+    "matches": true
+  },
+  {
+    "file": "src/application/resource_ownership.py",
+    "sha256": "1f3441f07749a441b5052fc4e96ff3eea99915acba2fd9970ee21bf4a356bada",
+    "actual": "1f3441f07749a441b5052fc4e96ff3eea99915acba2fd9970ee21bf4a356bada",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/migrations/versions/e6a2f91c4d83_u3_batch_resource_ownership.py",
+    "sha256": "f761e9ff9dfec67178935ccc980924d0cc68b5f4a4d70668acbcb2385b8f1675",
+    "actual": "f761e9ff9dfec67178935ccc980924d0cc68b5f4a4d70668acbcb2385b8f1675",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_resource_ownership.py",
+    "sha256": "221f300c2f10ccd6d2fdd7a45752649de2f32470c871117fde739eaa5f8a1f24",
+    "actual": "221f300c2f10ccd6d2fdd7a45752649de2f32470c871117fde739eaa5f8a1f24",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_resource_ownership_migration.py",
+    "sha256": "6fdad3f0a3887653c60e4daea3655a5ca5eeab36d15677d58a4e9d547baf3c06",
+    "actual": "6fdad3f0a3887653c60e4daea3655a5ca5eeab36d15677d58a4e9d547baf3c06",
+    "matches": true
+  },
+  {
+    "file": "src/api/batches.py",
+    "sha256": "4f5da1c6df547d1e206eccca047396b063a33f56f251d3e9f9c36b14e6439264",
+    "actual": "4f5da1c6df547d1e206eccca047396b063a33f56f251d3e9f9c36b14e6439264",
+    "matches": true
+  },
+  {
+    "file": "src/api/judgments.py",
+    "sha256": "71e0cd7eb7e3f2786853b08884dd1671faedb35e572baa5cdf7a5b0e6f7cfe14",
+    "actual": "71e0cd7eb7e3f2786853b08884dd1671faedb35e572baa5cdf7a5b0e6f7cfe14",
+    "matches": true
+  },
+  {
+    "file": "src/api/uploads.py",
+    "sha256": "707b8971b567ef1973ee2ae7a3515c47bc56410890f924fd091df13cf4e4e485",
+    "actual": "707b8971b567ef1973ee2ae7a3515c47bc56410890f924fd091df13cf4e4e485",
+    "matches": true
+  },
+  {
+    "file": "src/application/ingestion_service.py",
+    "sha256": "82f5a076d10851e0216aaac88480e78a61284165a41817e37d42e6307cc7e535",
+    "actual": "82f5a076d10851e0216aaac88480e78a61284165a41817e37d42e6307cc7e535",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/db/extraction_tables.py",
+    "sha256": "879893ad4c2a38c392d6cf2fb6e85efabca2344cd0c42bbc9453468b1277bfb6",
+    "actual": "879893ad4c2a38c392d6cf2fb6e85efabca2344cd0c42bbc9453468b1277bfb6",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_app_lifecycle.py",
+    "sha256": "c496840c85aa867b1feab365381978ba90c36dd501c4325db8cd396f68eaa89c",
+    "actual": "c496840c85aa867b1feab365381978ba90c36dd501c4325db8cd396f68eaa89c",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_evidence_query_api.py",
+    "sha256": "8104d827856664dc8e0c3828ba4ccf7c8693e95e8ef24860879bf9a39b1fdf36",
+    "actual": "8104d827856664dc8e0c3828ba4ccf7c8693e95e8ef24860879bf9a39b1fdf36",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_extraction_tables.py",
+    "sha256": "4efb62127bdacc22058d5eca080b12a6817b16143e1ba834264f0c15f5c21fc7",
+    "actual": "4efb62127bdacc22058d5eca080b12a6817b16143e1ba834264f0c15f5c21fc7",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_judgment_access_api.py",
+    "sha256": "5248598b2eed4ef1ff8975bccec54026cedf0ebad4f3bba199f597a506eff4c7",
+    "actual": "5248598b2eed4ef1ff8975bccec54026cedf0ebad4f3bba199f597a506eff4c7",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_m3b1_migration_backed_pdf_e2e.py",
+    "sha256": "2e325b1f47d072e78e1be08d8955d83544f9641cd69982331636611ef0f9910a",
+    "actual": "2e325b1f47d072e78e1be08d8955d83544f9641cd69982331636611ef0f9910a",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_local_roster_actor.py",
+    "sha256": "677c545d796952f12da05deb50c14f3bb24d08f99c621211273d22eed5af253e",
+    "actual": "677c545d796952f12da05deb50c14f3bb24d08f99c621211273d22eed5af253e",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_local_roster_actor.py",
+    "sha256": "cd1b22507ec19536d733a55301b00bb71bdd9b7e2b5ba81f3d5cf0ce9aa0c18c",
+    "actual": "cd1b22507ec19536d733a55301b00bb71bdd9b7e2b5ba81f3d5cf0ce9aa0c18c",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0008-受控本地名册确认授权边界.md",
+    "sha256": "ff5099f1bb0cb6321d4d7f7d5419abd5a67b09051d7e762948f094e8189b0d66",
+    "actual": "ff5099f1bb0cb6321d4d7f7d5419abd5a67b09051d7e762948f094e8189b0d66",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_login_authentication_time.py",
+    "sha256": "bc18fc90ce74ce566a5e0e47df675287ea6386b300f50113ac92fb27dc6a4c77",
+    "actual": "bc18fc90ce74ce566a5e0e47df675287ea6386b300f50113ac92fb27dc6a4c77",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0009-登录认证时刻与旧会话兼容.md",
+    "sha256": "4732f383ca36ecc28396c5a83cae286b42e64f5801aa3e4d54ceddc87eb2f358",
+    "actual": "4732f383ca36ecc28396c5a83cae286b42e64f5801aa3e4d54ceddc87eb2f358",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/wps_roster_sqlite_store.py",
+    "sha256": "4ef7cd33191df1effaf7fc798ef5ad1d85c971b853e18b9c4cc382cf010bf140",
+    "actual": "4ef7cd33191df1effaf7fc798ef5ad1d85c971b853e18b9c4cc382cf010bf140",
+    "matches": true
+  },
+  {
+    "file": "src/infrastructure/wps_authentication_archive.py",
+    "sha256": "da42d7a3df7513d97dd8f31cfce2458a825ef11d59b57f73ebc3f5d1158903c5",
+    "actual": "da42d7a3df7513d97dd8f31cfce2458a825ef11d59b57f73ebc3f5d1158903c5",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_local_authority_sources.py",
+    "sha256": "b48a6c5221106c0da5ec2b3831d1baa23e3b227a1900e474ef4da6bdaaefa66f",
+    "actual": "b48a6c5221106c0da5ec2b3831d1baa23e3b227a1900e474ef4da6bdaaefa66f",
+    "matches": true
+  },
+  {
+    "file": "scripts/wps_local_authority_admin.py",
+    "sha256": "5dcc79fb7fc5f047028bd25d5b1d5357b4fbde1075e0a2e5c1e2cde60a99bcdb",
+    "actual": "5dcc79fb7fc5f047028bd25d5b1d5357b4fbde1075e0a2e5c1e2cde60a99bcdb",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_local_authority_stores.py",
+    "sha256": "e4515b2275bd121b5d169e9eecec237b44947d690eab7cf94857b62a059810da",
+    "actual": "e4515b2275bd121b5d169e9eecec237b44947d690eab7cf94857b62a059810da",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_local_authority_composition.py",
+    "sha256": "441f6a5c2e61b0d3cc3d29bbd8aa7d9105ce9d8b0504e883763d3b36c76fd779",
+    "actual": "441f6a5c2e61b0d3cc3d29bbd8aa7d9105ce9d8b0504e883763d3b36c76fd779",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0010-本地授权名册与历史认证档案.md",
+    "sha256": "bc47702ee164f60e8e40cf64e67e3fec54bdbeb77107eea7364a904a8bda27cc",
+    "actual": "bc47702ee164f60e8e40cf64e67e3fec54bdbeb77107eea7364a904a8bda27cc",
+    "matches": true
+  },
+  {
+    "file": "src/application/wps_confirmation_http.py",
+    "sha256": "d4e3f63e1d63271d5eff7eabc483921787b4e8720569c368e755156745cd52bd",
+    "actual": "d4e3f63e1d63271d5eff7eabc483921787b4e8720569c368e755156745cd52bd",
+    "matches": true
+  },
+  {
+    "file": "src/api/wps_confirmations.py",
+    "sha256": "e435a4013f7f989cd226c1f9253f57622efaea40eadcc7e7f43076a6ed316270",
+    "actual": "e435a4013f7f989cd226c1f9253f57622efaea40eadcc7e7f43076a6ed316270",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_wps_confirmation_http.py",
+    "sha256": "43e0040470a3762bcc8c97cd6464f509691769869298bb0833689f17e2812ae8",
+    "actual": "43e0040470a3762bcc8c97cd6464f509691769869298bb0833689f17e2812ae8",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0011-人工确认HTTP动作与载荷边界.md",
+    "sha256": "6a7e73611fda7bafb52581b0c69e705b6bc624512a90e4c10863616d0c4aaf5b",
+    "actual": "6a7e73611fda7bafb52581b0c69e705b6bc624512a90e4c10863616d0c4aaf5b",
+    "matches": true
+  },
+  {
+    "file": "web/src/SessionPanel.tsx",
+    "sha256": "940b1cc971846827231919a6038b1ad2a8d3154f2645fce336ccd809457a81f9",
+    "actual": "940b1cc971846827231919a6038b1ad2a8d3154f2645fce336ccd809457a81f9",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0012-浏览器会话与CSRF接续.md",
+    "sha256": "a3d4926f19806af07f5325ed02505ee1d22006377798445ff1825ed5482bb24b",
+    "actual": "a3d4926f19806af07f5325ed02505ee1d22006377798445ff1825ed5482bb24b",
+    "matches": true
+  },
+  {
+    "file": "web/src/api.ts",
+    "sha256": "1aac11f0eccf3553c4c247e76c5e0631e6963768e644092871203ad76104041c",
+    "actual": "1aac11f0eccf3553c4c247e76c5e0631e6963768e644092871203ad76104041c",
+    "matches": true
+  },
+  {
+    "file": "web/src/App.tsx",
+    "sha256": "fa6b400752a18de33b9699054d2d599e96a21829460cf0665e73cd68efa76ff8",
+    "actual": "fa6b400752a18de33b9699054d2d599e96a21829460cf0665e73cd68efa76ff8",
+    "matches": true
+  },
+  {
+    "file": "web/vite.config.ts",
+    "sha256": "57c961029f817463b65af7a2084916b7c66d9655688312d3f678c27a4e021dea",
+    "actual": "57c961029f817463b65af7a2084916b7c66d9655688312d3f678c27a4e021dea",
+    "matches": true
+  },
+  {
+    "file": "web/src/JudgmentPanel.tsx",
+    "sha256": "5dd6cfc8a502646c01c02378c95750d1d2387a8c48eb181fd2bba926dbb1a352",
+    "actual": "5dd6cfc8a502646c01c02378c95750d1d2387a8c48eb181fd2bba926dbb1a352",
+    "matches": true
+  },
+  {
+    "file": "web/src/judgmentSelection.ts",
+    "sha256": "cec52d241d6bb51f4a0f32a1ccd85494da176810ec6978c8e2e07a66d4e7c0a6",
+    "actual": "cec52d241d6bb51f4a0f32a1ccd85494da176810ec6978c8e2e07a66d4e7c0a6",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0013-指定判定运行只读展示.md",
+    "sha256": "79d16fcffb13533ab484359780fe59bcd2a3a1cabc4eebd5f38e149592173a24",
+    "actual": "79d16fcffb13533ab484359780fe59bcd2a3a1cabc4eebd5f38e149592173a24",
+    "matches": true
+  },
+  {
+    "file": "web/src/types.ts",
+    "sha256": "24dcb69e28b9d50f092dee06478432efcb0b5eb385062f852a3b0fde5a7b78bc",
+    "actual": "24dcb69e28b9d50f092dee06478432efcb0b5eb385062f852a3b0fde5a7b78bc",
+    "matches": true
+  },
+  {
+    "file": "src/application/inspection_workbook_profile.py",
+    "sha256": "927fdaeb2cf9c8bf9a675223a559c1b0cd4912e2b24c1ada715c04a6bab77f5c",
+    "actual": "927fdaeb2cf9c8bf9a675223a559c1b0cd4912e2b24c1ada715c04a6bab77f5c",
+    "matches": true
+  },
+  {
+    "file": "scripts/inspect_workbook_profile.py",
+    "sha256": "714b0b3de06a4eb07fe002d760d0dd6f56a709eaead1e03dd3e37853a7202a61",
+    "actual": "714b0b3de06a4eb07fe002d760d0dd6f56a709eaead1e03dd3e37853a7202a61",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_inspection_workbook_profile.py",
+    "sha256": "754a5cb1c0098430757970161ec55c1b2d537765eabff69385dfe0cb3941895f",
+    "actual": "754a5cb1c0098430757970161ec55c1b2d537765eabff69385dfe0cb3941895f",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0014-工作簿结构与标准候选.md",
+    "sha256": "6a31c1261913df00b98533dd169b1ab0b2c30773361ccad7f311d43a30f1bf4f",
+    "actual": "6a31c1261913df00b98533dd169b1ab0b2c30773361ccad7f311d43a30f1bf4f",
+    "matches": true
+  },
+  {
+    "file": "src/application/inspection_workbook_facts.py",
+    "sha256": "33bc4630bce8c194cac7bb324d68d94252672c0ebd5e9cf3ab3178ab81cf69e9",
+    "actual": "33bc4630bce8c194cac7bb324d68d94252672c0ebd5e9cf3ab3178ab81cf69e9",
+    "matches": true
+  },
+  {
+    "file": "scripts/apply_workbook_facts.py",
+    "sha256": "9c7dbbe48e4c25941d131acd2b5c96bbaa3b58a512d1b41090ededb12d6a9b12",
+    "actual": "9c7dbbe48e4c25941d131acd2b5c96bbaa3b58a512d1b41090ededb12d6a9b12",
+    "matches": true
+  },
+  {
+    "file": "tests/contract/test_inspection_workbook_facts.py",
+    "sha256": "c20c552d4aeb4d2ba3a1c8f973fa279499e6ae13e16cd518389f1aaa1ceac899",
+    "actual": "c20c552d4aeb4d2ba3a1c8f973fa279499e6ae13e16cd518389f1aaa1ceac899",
+    "matches": true
+  },
+  {
+    "file": "docs/adr/0015-工作簿确认事实与暂缓列.md",
+    "sha256": "6205a95411da68019ca2d05f02958abb241eb875a8ef7bada62d00301e7a53ff",
+    "actual": "6205a95411da68019ca2d05f02958abb241eb875a8ef7bada62d00301e7a53ff",
+    "matches": true
+  }
+]

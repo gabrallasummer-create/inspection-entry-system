@@ -1,0 +1,5 @@
+id,model_code,name,category,status,effective_from,effective_to
+demo-a-500,DEMO-A-500,示例DEMO-A-500,packaging,enabled,2026-01-01,
+demo-a-350,DEMO-A-350,示例DEMO-A-350,packaging,enabled,2026-01-01,
+demo-b-500,DEMO-B-500,示例DEMO-B-500,packaging,enabled,2026-01-01,
+demo-b-450,DEMO-B-450,示例DEMO-B-450,packaging,enabled,2026-01-01,

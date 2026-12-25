@@ -1,0 +1,9 @@
+id,model_id,field_name,field_type,required,sort_order,unit
+tpl-a500-d50,demo-a-500,D50,number,true,1,um
+tpl-a500-tap,demo-a-500,TAP,number,true,2,g/cm³
+tpl-a500-ssa,demo-a-500,SSA,number,true,3,m2/g
+tpl-a500-moisture,demo-a-500,Moisture,number,false,4,%
+tpl-a350-d50,demo-a-350,D50,number,true,1,um
+tpl-a350-tap,demo-a-350,TAP,number,true,2,g/cm³
+tpl-b500-d50,demo-b-500,D50,number,true,1,um
+tpl-b450-d50,demo-b-450,D50,number,true,1,um

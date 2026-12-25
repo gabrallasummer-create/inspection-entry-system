@@ -1,0 +1,4 @@
+paddlepaddle>=2.6,<4
+paddleocr>=2.7,<4
+pillow>=10,<12
+numpy>=1.26,<3

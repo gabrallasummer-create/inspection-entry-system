@@ -1,0 +1,25 @@
+# Optional cross-platform offline PaddleOCR overlay for Docker Compose (Linux / Windows Docker Desktop).
+#
+# Usage:
+#   docker compose -f docker-compose.yml \
+#     -f deploy/proxy/docker-compose.proxy.yml \
+#     -f deploy/proxy/docker-compose.paddle.yml \
+#     --env-file .env.prod --profile nginx up -d --build
+#
+# The app root filesystem stays read-only while PaddleOCR caches downloaded
+# models in the dedicated writable volume `paddle_cache`.
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.paddle
+    environment:
+      OCR_PROVIDER: paddle
+      PADDLE_PDX_CACHE_HOME: /var/cache/paddle
+      PADDLEOCR_HOME: /var/cache/paddle
+    volumes:
+      - paddle_cache:/var/cache/paddle
+
+volumes:
+  paddle_cache:

@@ -1,0 +1,81 @@
+# Optional HTTPS reverse proxy override for X20 production Compose deployment.
+#
+# Usage (choose one profile):
+#   docker compose -f docker-compose.yml -f deploy/proxy/docker-compose.proxy.yml --env-file .env.prod --profile nginx up -d
+#   docker compose -f docker-compose.yml -f deploy/proxy/docker-compose.proxy.yml --env-file .env.prod --profile caddy up -d
+#
+# Network isolation:
+#   - `private` (from docker-compose.yml) stays `internal: true`, hosting `postgres`,
+#     `redis`, and `minio` with zero host ports and zero external egress.
+#   - `egress` is attached ONLY to `app` and the reverse proxy so the proxy can
+#     publish 80/443 and `app` can reach `https://openapi.wps.cn` in WPS_MODE=live.
+
+services:
+  app:
+    # Bind 0.0.0.0 inside the isolated Docker network so the reverse proxy
+    # container can reach `http://app:8000` (no host port is published on `app`).
+    command:
+      - "python"
+      - "-m"
+      - "uvicorn"
+      - "src.api.main:create_app"
+      - "--factory"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--no-proxy-headers"
+      - "--no-access-log"
+    environment:
+      WPS_MODE: "${WPS_MODE:-live}"
+      WPS_APP_ID: "${WPS_APP_ID:?Set WPS_APP_ID}"
+      WPS_APP_SECRET: "${WPS_APP_SECRET:?Set WPS_APP_SECRET}"
+      WPS_REDIRECT_URI: "${WPS_REDIRECT_URI:?Set WPS_REDIRECT_URI}"
+    networks:
+      - private
+      - egress
+
+  proxy-nginx:
+    image: nginx:1.27-alpine
+    profiles: ["nginx"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${PROXY_BIND_IP:-0.0.0.0}:${PROXY_HTTP_PORT:-80}:80"
+      - "${PROXY_BIND_IP:-0.0.0.0}:${PROXY_HTTPS_PORT:-443}:443"
+    volumes:
+      - "${NGINX_CONF_PATH:-./deploy/proxy/nginx.conf}:/etc/nginx/conf.d/default.conf:ro"
+      - "${NGINX_CERTS_DIR:-./deploy/proxy/certs}:/etc/nginx/certs:ro"
+    networks:
+      - private
+      - egress
+
+  proxy-caddy:
+    image: caddy:2-alpine
+    profiles: ["caddy"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      X20_DOMAIN: ${X20_DOMAIN:-localhost}
+    ports:
+      - "${PROXY_BIND_IP:-0.0.0.0}:${PROXY_HTTP_PORT:-80}:80"
+      - "${PROXY_BIND_IP:-0.0.0.0}:${PROXY_HTTPS_PORT:-443}:443"
+    volumes:
+      - "${CADDYFILE_PATH:-./deploy/proxy/Caddyfile}:/etc/caddy/Caddyfile:ro"
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - private
+      - egress
+
+networks:
+  egress:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

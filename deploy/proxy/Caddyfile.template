@@ -1,0 +1,39 @@
+# Production Caddy reverse proxy template for X20 (HTTPS + WPS_MODE=live).
+#
+# CRITICAL SECURITY INVARIANT:
+#   Access logs strip query strings and delete Cookie / Authorization headers so
+#   OAuth callback codes (`/auth/wps/callback?code=...&state=...`) and session
+#   cookies are never persisted in logs.
+#
+# Set `X20_DOMAIN` (for example `inspect.example.com`) in the proxy environment.
+
+{$X20_DOMAIN} {
+	log {
+		output stdout
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					replace_all .* ""
+				}
+				request>headers>Cookie delete
+				request>headers>Authorization delete
+			}
+		}
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+	}
+
+	request_body {
+		max_size 55MB
+	}
+
+	reverse_proxy app:8000 {
+		header_up Host {http.request.hostport}
+	}
+}

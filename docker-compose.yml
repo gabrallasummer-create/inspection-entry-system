@@ -1,0 +1,87 @@
+{
+  "x-acceptance": "待具备 Docker 宿主机实机验收。当前 API 的生产模式和 S3 启动守卫仍生效。",
+  "services": {
+    "app": {
+      "build": { "context": ".", "dockerfile": "Dockerfile" },
+      "init": true,
+      "read_only": true,
+      "tmpfs": ["/tmp:mode=1777"],
+      "cap_drop": ["ALL"],
+      "security_opt": ["no-new-privileges:true"],
+      "environment": {
+        "APP_ENV": "prod",
+        "LOG_LEVEL": "${LOG_LEVEL:-INFO}",
+        "DB_URL": "postgresql+psycopg://inspection:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/inspection",
+        "REDIS_URL": "redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD}@redis:6379/0",
+        "OCR_PROVIDER": "mock",
+        "ENABLE_CLOUD_LLM": "false",
+        "ENABLE_CLOUD_OCR": "false",
+        "WPS_MODE": "mock",
+        "STORAGE_BACKEND": "s3",
+        "S3_ENDPOINT_URL": "http://minio:9000",
+        "S3_BUCKET": "${S3_BUCKET:?Set S3_BUCKET}",
+        "S3_ACCESS_KEY_ID": "${S3_ACCESS_KEY_ID:?Set S3_ACCESS_KEY_ID}",
+        "S3_SECRET_ACCESS_KEY": "${S3_SECRET_ACCESS_KEY:?Set S3_SECRET_ACCESS_KEY}"
+      },
+      "depends_on": {
+        "postgres": { "condition": "service_healthy" },
+        "redis": { "condition": "service_healthy" },
+        "minio": { "condition": "service_healthy" }
+      },
+      "healthcheck": {
+        "test": ["CMD", "python", "-c", "from http.client import HTTPConnection; c = HTTPConnection('127.0.0.1:8000', timeout=3); c.request('GET', '/healthz'); raise SystemExit(c.getresponse().status != 200)"],
+        "interval": "10s", "timeout": "5s", "start_period": "15s", "retries": 5
+      },
+      "networks": ["private"]
+    },
+    "postgres": {
+      "image": "postgres:17-bookworm",
+      "environment": {
+        "POSTGRES_DB": "inspection",
+        "POSTGRES_USER": "inspection",
+        "POSTGRES_PASSWORD": "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}"
+      },
+      "healthcheck": {
+        "test": ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""],
+        "interval": "10s", "timeout": "5s", "start_period": "20s", "retries": 5
+      },
+      "volumes": ["postgres_data:/var/lib/postgresql/data"],
+      "networks": ["private"]
+    },
+    "redis": {
+      "image": "redis:7.4-bookworm",
+      "command": ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD}"],
+      "environment": {
+        "REDISCLI_AUTH": "${REDIS_PASSWORD:?Set REDIS_PASSWORD}"
+      },
+      "healthcheck": {
+        "test": ["CMD-SHELL", "redis-cli --raw ping | grep -qx PONG"],
+        "interval": "10s", "timeout": "5s", "start_period": "10s", "retries": 5
+      },
+      "volumes": ["redis_data:/data"],
+      "networks": ["private"]
+    },
+    "minio": {
+      "image": "${MINIO_IMAGE:?Set MINIO_IMAGE to a trusted MinIO image}",
+      "command": ["server", "/data", "--console-address", ":9001"],
+      "environment": {
+        "MINIO_ROOT_USER": "${MINIO_ROOT_USER:?Set MINIO_ROOT_USER}",
+        "MINIO_ROOT_PASSWORD": "${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD}"
+      },
+      "healthcheck": {
+        "test": ["CMD", "curl", "-fsS", "--max-time", "3", "http://127.0.0.1:9000/minio/health/cluster"],
+        "interval": "10s", "timeout": "5s", "start_period": "20s", "retries": 5
+      },
+      "volumes": ["minio_data:/data"],
+      "networks": ["private"]
+    }
+  },
+  "volumes": {
+    "postgres_data": {},
+    "redis_data": {},
+    "minio_data": {}
+  },
+  "networks": {
+    "private": { "driver": "bridge", "internal": true }
+  }
+}

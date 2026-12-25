@@ -1,0 +1,19 @@
+# Optional read-only WPS role snapshot mount for X20 production Compose deployment.
+#
+# Usage (combine with docker-compose.yml and docker-compose.proxy.yml):
+#   WPS_ROLE_MAPPING_HOST_DIR=/path/to/private/roles \
+#   docker compose -f docker-compose.yml \
+#     -f deploy/proxy/docker-compose.proxy.yml \
+#     -f deploy/proxy/docker-compose.roles.yml \
+#     --env-file .env.prod --profile nginx up -d
+#
+# Ensure `roles.json` inside WPS_ROLE_MAPPING_HOST_DIR is readable by the app
+# container UID/GID (10001:10001) and replaced atomically via
+# `python -m scripts.wps_role_snapshot publish`.
+
+services:
+  app:
+    environment:
+      WPS_ROLE_MAPPING_PATH: /run/x20-roles/roles.json
+    volumes:
+      - "${WPS_ROLE_MAPPING_HOST_DIR:?Set WPS_ROLE_MAPPING_HOST_DIR}:/run/x20-roles:ro"

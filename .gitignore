@@ -1,0 +1,32 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.cache/
+build/
+dist/
+/web/
+/outputs/
+.env
+*.env
+.env.prod*
+!.env.example
+!.env.prod.example
+.DS_Store
+*.swp
+
+# samples 移出仓库（保留 Mac 本地，脱敏审查前不入仓）
+docs/samples/
+# 0 字节误推临时 uv lock（已移出版本控制，保留本地）
+uv-3ce7c5c97fbcb0ae.lock
+
+# step-14: reviewed local-only artifacts; history is retained.
+/.m4a1-basetemp/
+/.m4a1-rework-tmp/
+/.workbuddy/
+/var/inspection.db

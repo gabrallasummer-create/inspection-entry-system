@@ -436,8 +436,15 @@ async def upload(
                 detail="pdf_pagination",
                 hint="PDF 摄入未启用，请改用已注册的合成 PNG 演示页",
             )
-        plan = plan_pdf_upload(decoded, settings)
+        plan = plan_pdf_upload(
+            decoded,
+            settings,
+            allow_real_pdf=settings.ocr_provider in {"vision", "paddle"},
+            provider_label=settings.ocr_provider,
+            pad_for_vision=settings.ocr_provider == "vision",
+        )
         page_inputs = plan.pages
+        is_synthetic = plan.synthetic
         # Both provenance digests have already passed ``is_trusted_digest`` inside the
         # planner, so ``IngestionRequest.__post_init__`` cannot raise here — without that
         # check a bad value would escape as a bare ValueError -> 500 INTERNAL_ERROR.

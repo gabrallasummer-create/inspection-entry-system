@@ -189,3 +189,108 @@ def test_vision_mode_accepts_real_png_and_mock_mode_still_refuses(
         )
         assert refused.status_code == 415
         assert refused.json()["code"] == "SYNTHETIC_FIXTURE_REQUIRED"
+
+
+def _minimal_single_page_pdf() -> bytes:
+    """Build a valid minimal single-page PDF using pypdfium2."""
+    import io
+
+    import pypdfium2 as pdfium
+
+    doc = pdfium.PdfDocument.new()
+    try:
+        doc.new_page(200, 150)
+        buf = io.BytesIO()
+        doc.save(buf)
+        return buf.getvalue()
+    finally:
+        doc.close()
+
+
+def test_vision_mode_accepts_real_pdf_and_mock_still_refuses(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    db = tmp_path / "vision_pdf.db"
+    ok(db, "upgrade", "head")
+    binary = tmp_path / "probe"
+    binary.write_bytes(b"fake-vision-bin")
+    sha = hashlib.sha256(b"fake-vision-bin").hexdigest()
+
+    class _FakeRunner:
+        def __init__(self, **kwargs: Any) -> None:
+            self._input_source = kwargs["input_source"]
+
+        def run(self, req: Any) -> Any:
+            return req
+
+    class _FakeTransport:
+        def __init__(self, runner: Any) -> None:
+            self._runner = runner
+
+        def extract(self, page: Any) -> dict[str, object]:
+            return {
+                "schema": 1,
+                "status": "PASS",
+                "page_no": page.page_no,
+                "width": page.width,
+                "height": page.height,
+                "bbox_space": "ORIG",
+                "orientation": "up",
+                "observations": [
+                    {
+                        "raw_text": "PDF-OK",
+                        "confidence": 0.95,
+                        "bbox": [0.1, 0.2, 0.3, 0.1],
+                    }
+                ],
+            }
+
+    monkeypatch.setattr(deps, "VisionProbeRunner", _FakeRunner)
+    monkeypatch.setattr(deps, "ControlledTransport", _FakeTransport)
+
+    pdf_bytes = _minimal_single_page_pdf()
+    vision_settings = Settings(
+        _env_file=None,
+        app_env="test",
+        db_url=SecretStr(f"sqlite:///{db}"),
+        storage_local_path=tmp_path / "storage",
+        ocr_provider="vision",
+        vision_probe_binary=str(binary),
+        vision_probe_binary_sha256=sha,
+        pdf_ingest_enabled=True,
+    )
+    with authenticated_client(vision_settings) as client:
+        up = client.post(
+            "/api/v1/uploads",
+            json={
+                "detection_date": "2026-12-25",
+                "pages": [
+                    {"file_name": "scan_real.pdf", "data_base64": b64encode(pdf_bytes).decode()}
+                ],
+            },
+        )
+        assert up.status_code == 201, up.text
+        body = up.json()
+        assert body["synthetic"] is False
+        assert body["pages"][0]["field_count"] == 1
+
+    mock_settings = Settings(
+        _env_file=None,
+        app_env="test",
+        db_url=SecretStr(f"sqlite:///{db}"),
+        storage_local_path=tmp_path / "storage",
+        ocr_provider="mock",
+        pdf_ingest_enabled=True,
+    )
+    with authenticated_client(mock_settings) as client:
+        refused = client.post(
+            "/api/v1/uploads",
+            json={
+                "detection_date": "2026-12-25",
+                "pages": [
+                    {"file_name": "scan_real.pdf", "data_base64": b64encode(pdf_bytes).decode()}
+                ],
+            },
+        )
+        assert refused.status_code == 415
+        assert refused.json()["code"] == "SYNTHETIC_FIXTURE_REQUIRED"

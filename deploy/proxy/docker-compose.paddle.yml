@@ -16,6 +16,7 @@ services:
       dockerfile: Dockerfile.paddle
     environment:
       OCR_PROVIDER: paddle
+      PDF_INGEST_ENABLED: "true"
       PADDLE_PDX_CACHE_HOME: /var/cache/paddle
       PADDLEOCR_HOME: /var/cache/paddle
     volumes:

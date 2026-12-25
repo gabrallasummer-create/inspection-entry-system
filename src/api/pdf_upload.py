@@ -37,6 +37,8 @@ from config.settings import Settings
 from src.api.errors import ApiError
 from src.application.ingest_identity import is_trusted_digest
 from src.application.ingestion_service import PageInput
+from src.infrastructure.ocr.bound_bytes_provider import MAX_INPUT_BYTES as VISION_MAX_INPUT_BYTES
+from src.infrastructure.ocr.page_preprocess import preprocess_page
 from src.infrastructure.pdf.pdf_renderer import (
     PdfBudgetExceeded,
     PdfEncryptedError,
@@ -72,6 +74,7 @@ class PdfUploadPlan:
     source_digest: str
     render_params_digest: str
     pages: tuple[PageInput, ...]
+    synthetic: bool = True
 
 
 def _declared_extension(file_name: str) -> str:
@@ -155,7 +158,14 @@ def _render(
         ) from exc
 
 
-def plan_pdf_upload(decoded: list[tuple[str, bytes]], settings: Settings) -> PdfUploadPlan:
+def plan_pdf_upload(
+    decoded: list[tuple[str, bytes]],
+    settings: Settings,
+    *,
+    allow_real_pdf: bool = False,
+    provider_label: str = "pdf",
+    pad_for_vision: bool = False,
+) -> PdfUploadPlan:
     """Turn one uploaded PDF into the pages the pipeline will ingest.
 
     ``source_digest`` is **always** computed here from the uploaded bytes; there is no code
@@ -188,11 +198,12 @@ def plan_pdf_upload(decoded: list[tuple[str, bytes]], settings: Settings) -> Pdf
     # 3. Server-computed identity of the source (never read from the payload).
     source_digest = digest_of(source_bytes)
 
-    # 4. Registry gate — deliberately BEFORE rendering, on purpose: an unregistered byte
-    #    stream is never handed to PDFium. A 1 KB PDF can render into gigabytes of bitmap,
-    #    so "small enough to try" is not a defence; registration is.
+    # 4. Registry gate — for mock mode an unregistered PDF is always refused before
+    #    rendering. Real offline OCR providers (vision/paddle) may opt in with
+    #    ``allow_real_pdf=True`` while keeping all PDFium render budgets active.
     registered = lookup_by_digest(source_digest)
-    if registered is None:
+    is_synthetic = registered is not None
+    if registered is None and not allow_real_pdf:
         raise ApiError(
             415,
             "SYNTHETIC_FIXTURE_REQUIRED",
@@ -238,22 +249,44 @@ def plan_pdf_upload(decoded: list[tuple[str, bytes]], settings: Settings) -> Pdf
     #    not change today's outcome — the route never puts ``preprocess`` into
     #    ``skip_request`` — but ``None`` would describe the page wrongly and would quietly
     #    disable that answer for whoever asks for it later.
-    pages = tuple(
-        PageInput(
-            page_no=page.page_no,
-            data=page.png_bytes,
-            extension=PDF_PAGE_EXTENSION,
-            image_ref=f"{registered.key}-PAGE-{page.page_no}",
-            width=page.width,
-            height=page.height,
-            dpi=page.dpi,
+    pages_list: list[PageInput] = []
+    for page in document.pages:
+        png_bytes = page.png_bytes
+        width = page.width
+        height = page.height
+        if not is_synthetic and pad_for_vision:
+            prep = preprocess_page(png_bytes, rotation_deg=0, pad_ratio=0.10)
+            png_bytes = prep.png_bytes
+            width = prep.proc_width
+            height = prep.proc_height
+        if not is_synthetic and len(png_bytes) > VISION_MAX_INPUT_BYTES:
+            raise ApiError(
+                413,
+                "FILE_TOO_LARGE",
+                f"PDF 第 {page.page_no} 页渲染后超过离线 OCR 上限：{file_name}",
+                hint=f"单页不得超过 {VISION_MAX_INPUT_BYTES} 字节，请降低 PDF_RENDER_DPI",
+            )
+        image_ref = (
+            f"{registered.key}-PAGE-{page.page_no}"
+            if registered is not None
+            else f"{provider_label}-pdf-{source_digest[:12]}-p{page.page_no}"
         )
-        for page in document.pages
-    )
+        pages_list.append(
+            PageInput(
+                page_no=page.page_no,
+                data=png_bytes,
+                extension=PDF_PAGE_EXTENSION,
+                image_ref=image_ref,
+                width=width,
+                height=height,
+                dpi=page.dpi,
+            )
+        )
     return PdfUploadPlan(
         file_name=file_name,
         source_bytes=source_bytes,
         source_digest=document.source_digest,
         render_params_digest=document.render_params_digest,
-        pages=pages,
+        pages=tuple(pages_list),
+        synthetic=is_synthetic,
     )

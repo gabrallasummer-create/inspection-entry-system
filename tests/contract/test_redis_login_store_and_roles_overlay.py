@@ -216,3 +216,32 @@ def test_roles_compose_overlay_contract() -> None:
     assert "WPS_ROLE_MAPPING_PATH: /run/x20-roles/roles.json" in overlay
     assert "WPS_ROLE_MAPPING_HOST_DIR" in overlay
     assert ":/run/x20-roles:ro" in overlay
+
+
+@pytest.mark.parametrize("backend_kind", ["memory", "redis"])
+def test_login_service_concurrent_me_monotonic_clock(backend_kind: str) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    from src.application.wps_login_store import MemoryLoginStore
+
+    ns = _namespace()
+    store = (
+        MemoryLoginStore(ns)
+        if backend_kind == "memory"
+        else RedisLoginStore(ns, client=_FakeRedis())
+    )
+    service = LoginService(
+        LoginConfig(LIVE_REDIRECT, LIVE_ORIGIN),
+        _FakeIdentity("u-concurrent"),
+        store=store,
+    )
+    started = service.start()
+    state = parse_qs(urlsplit(started.url).query)["state"][0]
+    finished = service.finish(state=state, binding=started.binding, code="code-concurrent")
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        futures = [pool.submit(service.me, finished.session_id) for _ in range(64)]
+        views = [fut.result() for fut in futures]
+
+    assert len(views) == 64
+    assert all(v.identity.user_id == "u-concurrent" for v in views)

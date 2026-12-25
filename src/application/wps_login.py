@@ -11,6 +11,7 @@ import math
 import os
 import re
 import secrets
+import threading
 import time
 from collections.abc import Callable
 from contextlib import suppress
@@ -151,6 +152,7 @@ class LoginService:
         self._client = client
         self._clock = clock
         self._entropy = entropy
+        self._lock = threading.RLock()
         namespace = NamespaceConfig(
             APP_ID,
             COMPANY_ID,
@@ -166,7 +168,8 @@ class LoginService:
     def _call(self, operation: Callable[[], T]) -> T:
         failed = False
         try:
-            return operation()
+            with self._lock:
+                return operation()
         except LoginStoreUnavailable:
             failed = True
         if failed:
@@ -201,7 +204,6 @@ class LoginService:
     def start(self, *, return_batch: str | None = None) -> LoginStart:
         if return_batch is not None and _BATCH_ID.fullmatch(return_batch) is None:
             raise LoginFailure()
-        now = self._now()
         state, binding = self._random(), self._random()
         if state == binding:
             raise LoginFailure()
@@ -209,17 +211,18 @@ class LoginService:
         # Only the opaque state goes to the authorization provider.
         if return_batch is not None:
             binding = f"{binding}.{return_batch}"
-        self._result(
-            self._call(
-                lambda: self._store.put_state(
-                    state_hash=_hash(state),
-                    binding_hash=_hash(binding),
-                    now=now,
-                    expires_at=now + STATE_TTL,
-                    capacity=self.config.capacity,
-                )
+
+        def _put() -> StoreResult:
+            now = self._now()
+            return self._store.put_state(
+                state_hash=_hash(state),
+                binding_hash=_hash(binding),
+                now=now,
+                expires_at=now + STATE_TTL,
+                capacity=self.config.capacity,
             )
-        )
+
+        self._result(self._call(_put))
         return LoginStart(self._client.authorization_url(state), binding)
 
     def finish(
@@ -234,20 +237,20 @@ class LoginService:
     ) -> LoginSuccess:
         if not _text(state) or not _text(binding):
             raise LoginFailure()
-        now = self._now()
-        self._result(
-            self._call(
-                lambda: self._store.consume_state_code(
-                    state_hash=_hash(state),
-                    binding_hash=_hash(binding),
-                    code_hash=_hash(code) if isinstance(code, str) and _text(code) else None,
-                    denied=denied,
-                    now=now,
-                    code_expires_at=now + STATE_TTL,
-                    capacity=self.config.capacity,
-                )
+
+        def _consume() -> StoreResult:
+            now = self._now()
+            return self._store.consume_state_code(
+                state_hash=_hash(state),
+                binding_hash=_hash(binding),
+                code_hash=_hash(code) if isinstance(code, str) and _text(code) else None,
+                denied=denied,
+                now=now,
+                code_expires_at=now + STATE_TTL,
+                capacity=self.config.capacity,
             )
-        )
+
+        self._result(self._call(_consume))
         assert isinstance(code, str)
         # State/code consumed before crossing the adapter boundary. No retry.
         failed = False
@@ -258,28 +261,28 @@ class LoginService:
             failed = True
         if failed or not isinstance(identity, UserIdentity) or identity.company_id != COMPANY_ID:
             raise LoginFailure() from None
-        now = self._now()
         sid, csrf = self._random(), self._random()
         if sid in (csrf, old_session):
             raise LoginFailure()
-        self._result(
-            self._call(
-                lambda: self._store.rotate_session(
-                    sid_hash=_hash(sid),
-                    old_sid_hash=_hash(old_session)
-                    if isinstance(old_session, str) and _text(old_session)
-                    else None,
-                    session=StoredSession(
-                        (identity.company_id, identity.user_id),
-                        csrf,
-                        now + SESSION_TTL,
-                        authenticated_at=now,
-                    ),
-                    now=now,
-                    capacity=self.config.capacity,
-                )
+
+        def _rotate() -> StoreResult:
+            now = self._now()
+            return self._store.rotate_session(
+                sid_hash=_hash(sid),
+                old_sid_hash=_hash(old_session)
+                if isinstance(old_session, str) and _text(old_session)
+                else None,
+                session=StoredSession(
+                    (identity.company_id, identity.user_id),
+                    csrf,
+                    now + SESSION_TTL,
+                    authenticated_at=now,
+                ),
+                now=now,
+                capacity=self.config.capacity,
             )
-        )
+
+        self._result(self._call(_rotate))
         if record_identity is not None:
             try:
                 record_identity(identity, "signed_in")

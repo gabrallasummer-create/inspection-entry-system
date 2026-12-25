@@ -12,6 +12,7 @@ import copy
 import hashlib
 import json
 import math
+import threading
 from collections.abc import Callable
 from typing import Any, TypeVar
 
@@ -208,6 +209,7 @@ class RedisLoginStore(MemoryLoginStore):
         self._key = f"{key_prefix}{namespace_digest(namespace)}"
         self._max_retries = max_retries
         self._closed = False
+        self._lock = threading.RLock()
         if redis_url is not None:
             if not isinstance(redis_url, str) or not redis_url.strip():
                 raise LoginStoreUnavailable()
@@ -232,28 +234,29 @@ class RedisLoginStore(MemoryLoginStore):
                 self._client.close()
 
     def _transaction(self, operation: Callable[[_State], T]) -> T:
-        for _attempt in range(self._max_retries):
-            pipe: Any = None
-            try:
-                pipe = self._client.pipeline(transaction=True)
-                pipe.watch(self._key)
-                raw = pipe.get(self._key)
-                current = _State() if raw is None else _decode_state(raw, self._ns_json)
-                pending = copy.deepcopy(current)
-                result = operation(pending)
-                encoded = _encode_state(self._ns_json, pending)
-                pipe.multi()
-                pipe.set(self._key, encoded)
-                pipe.execute()
-                return result
-            except redis.WatchError:
-                continue
-            except LoginStoreUnavailable:
-                raise
-            except Exception:
-                raise LoginStoreUnavailable() from None
-            finally:
-                if pipe is not None:
-                    with contextlib.suppress(Exception):
-                        pipe.reset()
-        raise LoginStoreUnavailable()
+        with self._lock:
+            for _attempt in range(self._max_retries):
+                pipe: Any = None
+                try:
+                    pipe = self._client.pipeline(transaction=True)
+                    pipe.watch(self._key)
+                    raw = pipe.get(self._key)
+                    current = _State() if raw is None else _decode_state(raw, self._ns_json)
+                    pending = copy.deepcopy(current)
+                    result = operation(pending)
+                    encoded = _encode_state(self._ns_json, pending)
+                    pipe.multi()
+                    pipe.set(self._key, encoded)
+                    pipe.execute()
+                    return result
+                except redis.WatchError:
+                    continue
+                except LoginStoreUnavailable:
+                    raise
+                except Exception:
+                    raise LoginStoreUnavailable() from None
+                finally:
+                    if pipe is not None:
+                        with contextlib.suppress(Exception):
+                            pipe.reset()
+            raise LoginStoreUnavailable()

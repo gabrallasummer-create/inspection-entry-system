@@ -8,6 +8,7 @@ import DetectionSearch from './DetectionSearch';
 import UploadPanel from './UploadPanel';
 import ManualScanPanel from './ManualScanPanel';
 import EvidenceView from './EvidenceView';
+import ExcelAutofillPanel from './ExcelAutofillPanel';
 import FieldTable from './FieldTable';
 import SessionPanel from './SessionPanel';
 import { batchLinkTarget } from './batchLink';
@@ -16,7 +17,7 @@ import ReviewPanel from './ReviewPanel';
 import BatchListPanel from './BatchListPanel';
 
 type Connection = 'checking' | 'connected' | 'unavailable';
-const worksheets = ['DEMO-A · 500', 'DEMO-A · 350', 'DEMO-B · 500', 'DEMO-B · 450'];
+const worksheets = ['TG8L-D · 500', 'TG8L-D · 350', 'TN10-C4 · 500', 'TN10-C4 · 450'];
 
 export default function App() {
   const session = useSyncExternalStore(subscribeSession, getSessionSnapshot, getSessionSnapshot);
@@ -194,7 +195,7 @@ function InspectionWorkspace({ role, signedIn }: { role: SessionRole | null; sig
 
       <main>
         <div className="intro">
-          <div className="eyebrow">示例产品 · 首批接入</div>
+          <div className="eyebrow">亿纬包装 · 首批接入</div>
           <h1>让每一条检测记录<br />都有据可查。</h1>
           <p>从纸面记录到协作表格，逐步建立清晰、可复核的数据录入流程。</p>
         </div>
@@ -219,7 +220,7 @@ function InspectionWorkspace({ role, signedIn }: { role: SessionRole | null; sig
           <Card>
             <div className="card-label">当前建设阶段</div>
             <h2>上传、证据追溯与人工校对</h2>
-            <p>首批覆盖四张示例产品工作表；当前为 mock 演示，尚非真实目标表验收。</p>
+            <p>首批覆盖四张亿纬包装工作表；当前为 mock 演示，尚非真实目标表验收。</p>
             <div className="sheet-tags">{worksheets.map((name) => <Tag key={name}>{name}</Tag>)}</div>
           </Card>
         </section>
@@ -265,6 +266,7 @@ function InspectionWorkspace({ role, signedIn }: { role: SessionRole | null; sig
           </Card>
         )}
 
+        {access === 'write' && batch && <ExcelAutofillPanel key={`excel-${batch.batch_id}`} batchId={batch.batch_id} />}
         {access === 'write' && batch && <ReviewPanel key={batch.batch_id} batchId={batch.batch_id}
           onChanged={review => {
             setBatch(current => current?.batch_id === review.batch_id ? { ...current,

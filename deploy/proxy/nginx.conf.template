@@ -34,7 +34,7 @@ server {
     access_log /var/log/nginx/access.log x20_no_query;
     error_log  /var/log/nginx/error.log warn;
 
-    client_max_body_size 55m;
+    client_max_body_size 72m;
 
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     add_header X-Content-Type-Options "nosniff" always;
@@ -57,6 +57,6 @@ server {
         proxy_set_header Host $http_host;
         proxy_set_header Connection "";
         proxy_redirect off;
-        proxy_read_timeout 60s;
+        proxy_read_timeout 120s;
     }
 }

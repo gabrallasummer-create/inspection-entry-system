@@ -21,6 +21,8 @@ dependencies = [
   # Production infrastructure drivers approved for ADR 0031 (PostgreSQL + Redis).
   "psycopg[binary]>=3.2,<4",
   "redis>=5.2,<6",
+  # Lossless .xlsx inspection and auto-fill export.
+  "openpyxl>=3.1,<4",
 ]
 
 [dependency-groups]
@@ -53,7 +55,7 @@ plugins = ["pydantic.mypy"]
 # pypdfium2 (M3-b1, A5) ships no ``py.typed``, so its annotations are invisible to mypy.
 # Importing it would otherwise fail strict mode for a reason unrelated to this project.
 [[tool.mypy.overrides]]
-module = ["pypdfium2.*"]
+module = ["pypdfium2.*", "openpyxl.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

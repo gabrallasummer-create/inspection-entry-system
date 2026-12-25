@@ -37,6 +37,7 @@ from src.api.deps import (
 )
 from src.api.detection_queries import router as detection_queries_router
 from src.api.errors import UnhandledExceptionMiddleware, install_exception_handlers
+from src.api.excel_autofill import router as excel_autofill_router
 from src.api.health import router
 from src.api.judgments import router as judgments_router
 from src.api.manual_scans import ManualScanNoStore
@@ -503,6 +504,7 @@ def create_app(
     app.include_router(router)
     app.include_router(synthetic_router)
     app.include_router(uploads_router)
+    app.include_router(excel_autofill_router)
     app.include_router(manual_scans_router)
     app.include_router(batches_router)
     app.include_router(batch_list_router)

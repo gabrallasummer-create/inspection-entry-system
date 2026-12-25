@@ -159,3 +159,24 @@ footer { max-width: 1120px; padding: 22px 0; border-top: 1px solid #e0e7e0; marg
   .topbar { height: auto; min-height: 68px; padding-block: 12px; flex-wrap: wrap; gap: 8px; }
   .topbar-tags { flex-wrap: wrap; }
 }
+
+.excel-autofill-panel { margin-top: 22px; }
+.autofill-step { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e0e8e1; }
+.autofill-step:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.autofill-step-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.autofill-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.autofill-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.autofill-select-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.92rem; }
+.autofill-select-label select { min-height: 32px; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; padding: 4px 8px; max-width: 100%; }
+.autofill-mapping { margin-top: 10px; padding: 10px 12px; background: #f6faf6; border: 1px solid #dfe7df; border-radius: 8px; }
+.autofill-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.autofill-warnings { margin: 4px 0 0; padding-left: 18px; }
+.autofill-table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid #dfe7df; border-radius: 8px; }
+.autofill-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.autofill-table th, .autofill-table td { padding: 6px 8px; border-bottom: 1px solid #e9efe9; text-align: left; white-space: nowrap; }
+.autofill-table th { background: #f4f8f4; font-weight: 600; }
+.autofill-cell-input { width: 92px; padding: 3px 6px; border: 1px solid #cfd9cf; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.autofill-cell-input.low-confidence { border-color: #d97706; background: #fffbeb; }
+.autofill-row-muted { opacity: 0.5; }
+.autofill-meta { color: #5b6b61; font-variant-numeric: tabular-nums; }
+.autofill-result { margin-top: 10px; }

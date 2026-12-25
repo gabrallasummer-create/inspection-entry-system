@@ -25,29 +25,91 @@ function decodedBytes(base64: string): number {
   return Math.floor(base64.length * 3 / 4);
 }
 
-async function convertJpegToPng(file: File): Promise<{ fileName: string; blob: Blob }> {
-  const pngName = file.name.replace(/\.(jpe?g)$/i, '.png');
-  const finalName = pngName.toLowerCase().endsWith('.png') ? pngName : `${file.name}.png`;
+const OCR_MAX_WIDTH = 2200;
+const OCR_MAX_SLICE_HEIGHT = 2400;
+const OCR_MAX_SINGLE_PIXELS = 5_500_000;
+const OCR_PAD_PX = 40;
+const OCR_HEADER_REPEAT_PX = 180;
+
+function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((out) => (out ? resolve(out) : reject(new Error('PNG 编码失败'))), 'image/png');
+  });
+}
+
+async function prepareImageForOcr(file: File): Promise<{ fileName: string; blob: Blob }[]> {
+  const baseName = file.name.replace(/\.(jpe?g|png)$/i, '');
+  const singlePngName = `${baseName || file.name}.png`;
   const bitmap = typeof createImageBitmap === 'function'
     ? await createImageBitmap(file)
     : await new Promise<HTMLImageElement>((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('JPEG 解码失败')); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片解码失败')); };
       img.src = url;
     });
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('浏览器不支持 Canvas 转码');
-  ctx.drawImage(bitmap, 0, 0);
-  if ('close' in bitmap && typeof bitmap.close === 'function') bitmap.close();
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((out) => (out ? resolve(out) : reject(new Error('PNG 编码失败'))), 'image/png');
-  });
-  return { fileName: finalName, blob };
+
+  try {
+    const srcW = bitmap.width;
+    const srcH = bitmap.height;
+    const scale = Math.min(1, OCR_MAX_WIDTH / Math.max(srcW, 1));
+    const scaledW = Math.max(1, Math.round(srcW * scale));
+    const scaledH = Math.max(1, Math.round(srcH * scale));
+    const fitsSinglePage = scaledH <= OCR_MAX_SLICE_HEIGHT
+      && scaledW * scaledH <= OCR_MAX_SINGLE_PIXELS;
+
+    if (fitsSinglePage) {
+      const canvas = document.createElement('canvas');
+      canvas.width = scaledW + OCR_PAD_PX * 2;
+      canvas.height = scaledH + OCR_PAD_PX * 2;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('浏览器不支持 Canvas 转码');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, srcW, srcH, OCR_PAD_PX, OCR_PAD_PX, scaledW, scaledH);
+      return [{ fileName: singlePngName, blob: await canvasToPngBlob(canvas) }];
+    }
+
+    const maxBodyH = Math.min(
+      OCR_MAX_SLICE_HEIGHT,
+      Math.max(600, Math.floor(OCR_MAX_SINGLE_PIXELS / scaledW)),
+    );
+    const headerH = Math.min(OCR_HEADER_REPEAT_PX, Math.floor(scaledH * 0.25));
+    const results: { fileName: string; blob: Blob }[] = [];
+    let y = 0;
+    let sliceIdx = 1;
+    while (y < scaledH) {
+      const includeHeader = sliceIdx > 1 && headerH > 0;
+      const availH = includeHeader ? Math.max(400, maxBodyH - headerH) : maxBodyH;
+      const bodyH = Math.min(availH, scaledH - y);
+      const canvas = document.createElement('canvas');
+      canvas.width = scaledW + OCR_PAD_PX * 2;
+      canvas.height = (includeHeader ? headerH : 0) + bodyH + OCR_PAD_PX * 2;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('浏览器不支持 Canvas 切片');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      let dstY = OCR_PAD_PX;
+      if (includeHeader) {
+        const srcHeaderH = Math.max(1, Math.round(headerH / scale));
+        ctx.drawImage(bitmap, 0, 0, srcW, srcHeaderH, OCR_PAD_PX, dstY, scaledW, headerH);
+        dstY += headerH;
+      }
+      const srcY = Math.round(y / scale);
+      const srcSliceH = Math.max(1, Math.min(srcH - srcY, Math.round(bodyH / scale)));
+      ctx.drawImage(bitmap, 0, srcY, srcW, srcSliceH, OCR_PAD_PX, dstY, scaledW, bodyH);
+      results.push({
+        fileName: `${baseName || file.name}-p${sliceIdx}.png`,
+        blob: await canvasToPngBlob(canvas),
+      });
+      y += bodyH;
+      sliceIdx += 1;
+    }
+    return results;
+  } finally {
+    if ('close' in bitmap && typeof bitmap.close === 'function') bitmap.close();
+  }
 }
 
 export default function UploadPanel({ onUploaded, realOcr = false }: UploadPanelProps) {
@@ -95,18 +157,27 @@ export default function UploadPanel({ onUploaded, realOcr = false }: UploadPanel
     const loaded: PendingPage[] = [];
     try {
       for (const file of Array.from(files)) {
-        const isJpeg = file.type === 'image/jpeg' || /\.(jpe?g)$/i.test(file.name);
-        let fileName = file.name;
-        let payload: Blob = file;
-        if (realOcr && isJpeg) {
-          const converted = await convertJpegToPng(file);
-          fileName = converted.fileName;
-          payload = converted.blob;
+        const isImage = file.type === 'image/jpeg'
+          || file.type === 'image/png'
+          || /\.(jpe?g|png)$/i.test(file.name);
+        if (realOcr && isImage) {
+          const prepared = await prepareImageForOcr(file);
+          for (const part of prepared) {
+            const base64 = await readAsBase64(part.blob);
+            loaded.push({
+              id: `local:${part.fileName}:${part.blob.size}:${Date.now()}-${loaded.length}`,
+              file_name: part.fileName,
+              data_base64: base64,
+              byte_size: decodedBytes(base64),
+              registered: false,
+            });
+          }
+          continue;
         }
-        const base64 = await readAsBase64(payload);
+        const base64 = await readAsBase64(file);
         loaded.push({
-          id: `local:${fileName}:${payload.size}:${Date.now()}`,
-          file_name: fileName,
+          id: `local:${file.name}:${file.size}:${Date.now()}-${loaded.length}`,
+          file_name: file.name,
           data_base64: base64,
           byte_size: decodedBytes(base64),
           registered: false,

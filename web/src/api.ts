@@ -980,3 +980,132 @@ export async function getManualWpsPreview(draft: ManualScanDraft, list: ManualFi
   if (!plan) throw new ApiError({code: 'BAD_MANUAL_WPS_PREVIEW', message: '预览与本次人工确认不一致。'});
   return plan;
 }
+
+export interface ExtractedTableColumn {
+  key: string;
+  label: string;
+  numeric: boolean;
+}
+
+export interface ExtractedTableRow {
+  row_id: string;
+  page_no: number;
+  source_row_index: number;
+  values: Record<string, string>;
+  confidence_avg: number;
+  low_confidence_fields: string[];
+  raw_cells: Record<string, string>;
+}
+
+export interface ExtractedBatchTable {
+  batch_id: string;
+  pages_scanned: number;
+  detected_rotations: Record<string, number>;
+  columns: ExtractedTableColumn[];
+  rows: ExtractedTableRow[];
+  warnings: string[];
+}
+
+export interface ExcelMappedColumn {
+  key: string;
+  label: string;
+  column: string;
+  header_text: string;
+  header_row: number;
+}
+
+export interface ExcelSheetInspectInfo {
+  name: string;
+  header_rows: number[];
+  first_data_row: number;
+  last_populated_row: number;
+  next_data_row: number;
+  mapped_columns: ExcelMappedColumn[];
+  reported_ssa_formula_offset: number | null;
+}
+
+export interface ExcelInspectResponse {
+  file_name: string;
+  sheets: ExcelSheetInspectInfo[];
+}
+
+export interface ExcelFilledCell {
+  cell: string;
+  row: number;
+  column: string;
+  field_key: string;
+  field_label: string;
+  value: string | number;
+  formula: string | null;
+}
+
+export interface ExcelAutofillResponse {
+  batch_id: string;
+  sheet_name: string;
+  start_row: number;
+  end_row: number;
+  rows_written: number;
+  filled_cells: ExcelFilledCell[];
+  skipped_fields: string[];
+  readback_verified: boolean;
+  output_file_name: string;
+  output_sha256: string;
+  output_base64: string;
+}
+
+export async function getBatchExtractedRows(batchId: string): Promise<ExtractedBatchTable> {
+  const raw = await requestJson<unknown>(`/batches/${encodeURIComponent(batchId)}/extracted-rows`, {
+    cache: 'no-store',
+  });
+  if (!isRecord(raw) || raw.batch_id !== batchId || !Array.isArray(raw.columns)
+      || !Array.isArray(raw.rows) || !Array.isArray(raw.warnings)) {
+    throw new ApiError({ code: 'BAD_EXTRACTED_ROWS', message: '自动提取结果格式无法核实，请刷新后重试。' });
+  }
+  return raw as unknown as ExtractedBatchTable;
+}
+
+export async function inspectExcelWorkbook(
+  fileName: string,
+  workbookBase64: string,
+): Promise<ExcelInspectResponse> {
+  if (snapshot.phase !== 'authenticated' || !csrf) {
+    throw new ApiError({ code: 'SESSION_REQUIRED', status: 401, message: '请先确认登录状态后再上传 Excel 文件。' });
+  }
+  const raw = await requestJson<unknown>('/excel-autofill/inspect', {
+    method: 'POST',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf },
+    body: JSON.stringify({ file_name: fileName, workbook_base64: workbookBase64 }),
+  });
+  if (!isRecord(raw) || !Array.isArray(raw.sheets)) {
+    throw new ApiError({ code: 'BAD_WORKBOOK_INSPECT', message: 'Excel 结构解析响应不完整。' });
+  }
+  return raw as unknown as ExcelInspectResponse;
+}
+
+export async function autofillExcelWorkbook(
+  batchId: string,
+  payload: {
+    file_name: string;
+    workbook_base64: string;
+    sheet_name: string;
+    rows: Record<string, string>[];
+    column_overrides?: Record<string, string>;
+  },
+): Promise<ExcelAutofillResponse> {
+  if (snapshot.phase !== 'authenticated' || !csrf) {
+    throw new ApiError({ code: 'SESSION_REQUIRED', status: 401, message: '请先确认登录状态后再执行自动填入。' });
+  }
+  const raw = await requestJson<unknown>(`/batches/${encodeURIComponent(batchId)}/excel-autofill`, {
+    method: 'POST',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf },
+    body: JSON.stringify(payload),
+  });
+  if (!isRecord(raw) || raw.batch_id !== batchId || raw.readback_verified !== true
+      || typeof raw.output_base64 !== 'string' || typeof raw.output_file_name !== 'string'
+      || !Array.isArray(raw.filled_cells)) {
+    throw new ApiError({ code: 'BAD_WORKBOOK_AUTOFILL', message: '自动填入回执无法核实，请勿重复覆盖。' });
+  }
+  return raw as unknown as ExcelAutofillResponse;
+}
